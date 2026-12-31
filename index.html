@@ -2,324 +2,462 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>🎯 的中バナー&ページ生成 (スタッフ版)</title>
+  <title>暴露王</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    pre { white-space: pre-wrap; word-break: break-all; line-height: 1.6; }
-  </style>
+  <style>pre{white-space:pre-wrap;word-break:break-all;line-height:1.6}</style>
 </head>
 <body class="bg-amber-50 p-6">
-  
-  <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl p-8 border-2 border-amber-200">
-    <!-- タイトル -->
-    <div class="flex justify-between items-center mb-8 pb-4 border-b border-amber-100">
-      <div class="flex items-center gap-3">
-        <span class="text-4xl">🎯</span>
-        <h1 class="text-3xl font-bold text-amber-900">的中データ生成ツール</h1>
-      </div>
+  <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-amber-200">
+    <div class="bg-[#ffd400] px-8 py-5 border-b-2 border-amber-300 flex items-center">
+      <h1 class="m-0 flex items-center">
+        <span class="sr-only">暴露王</span>
+        <img src="./assets/logo_896.svg" alt="暴露王" class="h-10 w-auto object-contain">
+      </h1>
     </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <!-- 入力エリア -->
-      <div class="space-y-6">
-        <div class="flex flex-wrap items-center gap-4">
-          <label class="flex items-center gap-2 text-sm font-medium text-amber-900">
-            <input type="checkbox" id="limited" class="w-5 h-5 text-amber-600 border-amber-300 rounded focus:ring-amber-500">
-            参加者限定
-          </label>
-          <label class="flex items-center gap-2 text-sm font-medium text-amber-900">
-            <input type="checkbox" id="dendou" class="w-5 h-5 text-amber-600 border-amber-300 rounded focus:ring-amber-500">
-            殿堂万券
-          </label>
-          <label class="flex items-center gap-2 text-sm font-medium text-amber-900">
-            <input type="checkbox" id="graded" class="w-5 h-5 text-amber-600 border-amber-300 rounded focus:ring-amber-500">
-            重賞
-          </label>
+    <div class="p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2 text-sm font-medium text-amber-900"><input type="checkbox" id="limited" class="w-5 h-5 text-amber-600 border-amber-300 rounded">参加者限定</label>
+            <label class="flex items-center gap-2 text-sm font-medium text-amber-900"><input type="checkbox" id="dendou" class="w-5 h-5 text-amber-600 border-amber-300 rounded">殿堂万券</label>
+            <label class="flex items-center gap-2 text-sm font-medium text-amber-900"><input type="checkbox" id="graded" class="w-5 h-5 text-amber-600 border-amber-300 rounded">重賞</label>
+          </div>
+          <div id="gradedNameWrap" class="hidden">
+            <label class="block text-sm mb-1 font-medium text-amber-900">重賞レース名</label>
+            <input id="gradedName" placeholder="例: 阪神ジャンプS" class="w-full border border-amber-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block text-sm mb-1 font-medium text-amber-900">キャラクター選択 (Ｕトラ等)</label>
+            <select id="character" class="w-full border border-amber-300 p-3 rounded-lg bg-amber-50/50">
+              <option value="ico_tra_ishii">石井代表</option><option value="ico_tra_kenta">マンダケンタ</option><option value="ico_tra_t">Ｔトラ</option><option value="ico_tra_j">Ｊトラ</option><option value="ico_tra_z">Ｚトラ</option><option value="ico_tra_e">Ｅトラ</option><option value="ico_tra_h">Ｈトラ</option><option value="ico_tra_n">Ｎトラ</option><option value="ico_tra_u" selected>Ｕトラ</option><option value="ico_tra_o">Ｏトラ</option><option value="ico_tra_y">Ｙトラ</option><option value="ico_tra_m">Ｍトラ</option><option value="ico_tra_c">Ｃトラ</option><option value="ico_tra_k">Ｋトラ</option><option value="ico_tra_santa">Mr.サンタ</option><option value="ico_tra_w">Ｗトラ</option><option value="ico_tra_x">Ｘトラ</option><option value="ico_tra_kuromaku">黒幕</option><option value="ico_tra_ouji">暴露王子</option><option value="ico_tra_local">チームトゥインクル</option><option value="ico_tra_hokkaido">チーム北海道</option><option value="ico_bakuro">参加者限定</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm mb-1 font-medium text-amber-900">画像 枠</label>
+            <select id="frameType" class="w-full border border-amber-300 p-3 rounded-lg bg-white"><option value="normal" selected>通常</option><option value="gold">金（GIなど）</option></select>
+          </div>
+          <div><label class="block text-sm mb-1 font-medium text-amber-900">情報</label><input id="customInfo" class="w-full border border-amber-300 p-3 rounded-lg"></div>
+          <div><label class="block text-sm mb-1 font-medium text-amber-900">的中情報のテキスト塊（ここに貼り付け）</label><textarea id="rawInput" rows="10" class="w-full border border-amber-300 p-4 rounded-lg font-mono text-sm" placeholder="例:&#10;2026年12月30日 大井6R&#10;◎セイウンダイフク&#10;7人気・単勝29.2倍&#10;3連単 1万3820円的中"></textarea></div>
+          <button onclick="generateOutput()" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-xl text-lg font-bold shadow-md transition">🔄 HTML＆PNGを同時生成</button>
         </div>
-
-        <div id="gradedNameWrap" class="hidden">
-          <label class="block text-sm mb-1 font-medium text-amber-900">重賞レース名</label>
-          <input id="gradedName" placeholder="例: 阪神ジャンプS" class="w-full border border-amber-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-        </div>
-
-        <div>
-          <label class="block text-sm mb-1 font-medium text-amber-900">キャラクター選択 (Ｕトラ等)</label>
-          <select id="character" class="w-full border border-amber-300 p-3 rounded-lg bg-amber-50/50 focus:outline-none focus:ring-2 focus:ring-amber-500">
-            <option value="ico_tra_ishii">石井代表</option>
-            <option value="ico_tra_kenta">マンダケンタ</option>
-            <option value="ico_tra_t">Ｔトラ</option>
-            <option value="ico_tra_j">Ｊトラ</option>
-            <option value="ico_tra_z">Ｚトラ</option>
-            <option value="ico_tra_e">Ｅトラ</option>
-            <option value="ico_tra_h">Ｈトラ</option>
-            <option value="ico_tra_n">Ｎトラ</option>
-            <option value="ico_tra_u" selected>Ｕトラ</option>
-            <option value="ico_tra_o">Ｏトラ</option>
-            <option value="ico_tra_y">Ｙトラ</option>
-            <option value="ico_tra_m">Ｍトラ</option>
-            <option value="ico_tra_c">Ｃトラ</option>
-            <option value="ico_tra_k">Ｋトラ</option>
-            <option value="ico_tra_santa">Mr.サンタ</option>
-            <option value="ico_tra_w">Ｗトラ</option>
-            <option value="ico_tra_x">Ｘトラ</option>
-            <option value="ico_tra_kuromaku">黒幕</option>
-            <option value="ico_tra_ouji">暴露王子</option>
-            <option value="ico_tra_local">チームトゥインクル</option>
-            <option value="ico_tra_hokkaido">チーム北海道</option>
-            <option value="ico_bakuro">参加者限定</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-sm mb-1 font-medium text-amber-900">情報</label>
-          <input id="customInfo" value="" class="w-full border border-amber-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
-        </div>
-
-        <!-- 的中情報のテキスト一括貼り付けエリア -->
-        <div>
-          <label class="block text-sm mb-1 font-medium text-amber-900">的中情報のテキスト塊（ここに貼り付け）</label>
-          <textarea id="rawInput" rows="10" class="w-full border border-amber-300 p-4 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder=""></textarea>
-        </div>
-      </div>
-
-      <!-- 出力エリア -->
-      <div>
-        <button onclick="generateOutput()" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-xl text-lg font-bold shadow-md transition mb-6">
-          🔄 データを生成する
-        </button>
-
-        <div>
-          <h3 class="font-bold mb-2 text-amber-900">出力結果（整形後）</h3>
-          <pre id="output" class="bg-gray-900 text-green-300 p-5 rounded-xl text-sm h-96 overflow-auto border border-amber-300"></pre>
-          <button onclick="copyText('output')" class="mt-3 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-sm shadow transition">コピーする</button>
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <h3 class="font-bold text-amber-900">画像プレビュー</h3>
+              <button id="downloadPngBtn" onclick="downloadCanvasPng()" class="px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-gray-950 font-bold rounded-lg text-sm shadow transition">⬇ PNGを保存</button>
+            </div>
+            <div class="flex justify-center bg-gray-900 rounded-xl p-4 overflow-auto"><canvas id="hitCanvas" width="1000" height="1240" class="w-full max-w-[420px] h-auto rounded-lg shadow-2xl bg-black"></canvas></div>
+            <p id="canvasNotice" class="text-xs text-amber-800 mt-2 hidden"></p>
+          </div>
+          <div>
+            <h3 class="font-bold mb-2 text-amber-900">的中スライダー</h3>
+            <pre id="output" class="bg-gray-900 text-green-300 p-5 rounded-xl text-sm h-72 overflow-auto border border-amber-300"></pre>
+            <button onclick="copyText('output')" class="mt-3 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-sm shadow transition">コピーする</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const charNameMap = {
-      "ico_tra_ishii": "石井代表",
-      "ico_tra_kenta": "マンダケンタ",
-      "ico_tra_t": "Ｔトラ",
-      "ico_tra_j": "Ｊトラ",
-      "ico_tra_z": "Ｚトラ",
-      "ico_tra_e": "Ｅトラ",
-      "ico_tra_h": "Ｈトラ",
-      "ico_tra_n": "Ｎトラ",
-      "ico_tra_u": "Uトラ",
-      "ico_tra_o": "Ｏトラ",
-      "ico_tra_y": "Ｙトラ",
-      "ico_tra_m": "Ｍトラ",
-      "ico_tra_c": "Ｃトラ",
-      "ico_tra_k": "Ｋトラ",
-      "ico_tra_santa": "Mr.サンタ",
-      "ico_tra_w": "Ｗトラ",
-      "ico_tra_x": "Ｘトラ",
-      "ico_tra_kuromaku": "黒幕",
-      "ico_tra_ouji": "暴露王子",
-      "ico_tra_local": "チームトゥインクル",
-      "ico_tra_hokkaido": "チーム北海道",
-      "ico_bakuro": "参加者限定"
-    };
+  (function(){'use strict';
+    const assetUrl=(p)=>new URL(p,document.baseURI).href;
+    const WIDTH=1000,NATIVE_W=645,LAYOUTS={single:1,double:2,triple:3},HEIGHTS={single:956,double:1094,triple:1240},HORSE_COUNTS=[2,3],HORSE_PITCH=48,HORSE_CUT=74;
+    const HEADERS=['utora','otora','mtora','ctora','ytora','htora','ktora','ntora','xtora','ttora','etora','jtora','santa','kuromaku','hokkaido','twinkle','mandakenta'].map((id)=>({id,title:true}));
+    const FRAMES=[{id:'white'},{id:'gold'}],TITLES=[{id:'white'},{id:'yellow'}];
+    const FRAME_FILL={white:'#ffffff',gold:[[12,'#926e38'],[20,'#967138'],[60,'#b28738'],[100,'#d5a238'],[140,'#f4bc3c'],[170,'#ffcb45'],[200,'#ffd756'],[240,'#ffe674'],[280,'#fff090'],[325,'#fff49e'],[370,'#ffef8e'],[410,'#ffe472'],[450,'#ffd553'],[490,'#fcc441'],[530,'#e1ac3a'],[570,'#bf9139'],[610,'#9f7939'],[633,'#937039']]};
+    const BADGE_MAX=3,FRAME={outerR:17.5,ring:6,ringW:6,ringR:11,innerR:5},HEADER={x:17,y:17,w:610,h:154,r:7},BODY={x:17,y:177,w:610,r:9,bottom:18},RIGHT_LIMIT=606;
+    const DATE={x:44.5,base:229.6,size:32.75,weight:700,sx:1,tsume:0.31,skew:0.178,gap:10,color:'#ffffff',shadow:'#5a5a5a'};
+    const H1={skew:0.175,weight:900,color:'#ffff00',outline:'#ff0000',outlineW:6,line1:{x:44,base:288.3,size:38,sx:0.97,tsume:0.2,markGap:2.4},line2:{x:57,base:340.6,kanji:{size:34.5,sx:1.02,tsume:0.45},digits:{size:41.8,sx:0.97,tsume:0.58,dy:1.7},kern:[4.9,3.6,4.7,5.8]}};
+    const H23={skew:0.155,weight:800,markX:41,nameX:70,lines:[{base:404,nameSx:0.745},{base:452,nameSx:0.8}],name:{size:27.5,tsume:0.34},kanji:{size:27.3,sx:1,tsume:0.3},digits:{size:31.8,sx:1,tsume:0.28,dy:0},nameGap:3,kern:[4.7,4,2.7,4.7],color:{white:'#ffffff',yellow:'#ffff00'},shadow:{white:'#6e6e6e',yellow:'#7a7a00'}};
+    const MARK_SHAPES={'◎':{adv:1,cy:0.382,rings:[[0.463,0.113],[0.303,0.105]]},'○':{adv:1,cy:0.455,rings:[[0.51,0.11]]},'〇':{adv:1,cy:0.455,rings:[[0.51,0.11]]},'△':{adv:1,tri:{w:0.92,h:0.8,bottom:0.07,t:0.12}},'▲':{adv:1,tri:{w:0.94,h:0.82,bottom:0.05,t:0}}};
+    const PAY={tagX:561,tagY:481,pitch:95,tagW:50,tagH:83,tagColor:'#ff0000',hit:{size:33.5,weight:600,bold:0.5,color:'#fff000',x:10,y:[8.8,43.1],w:30,h:31},amount:{right:-13,bottom:78.6,digits:{size:95.5,sx:0.925,tsume:0.2},units:{size:51.8,sx:1,weight:900},gaps:[3,0.5,0],one:4,unitDrop:1,gold:{w:614,h:79,right:4,top:7},labelGap:16},label:{x:42,mid:46.5,size:24.4,weight:500,color:'#ffffff'}};
+    const BURST_OUTLINE=['1900111e45236200092a1b566661a54261836b6f6b9eb4a37e8080635c61514f3c4726372d212406151e020000002304040000000000002301000008','02000000000000000000010002005b00000000006a00015d5655584d686966555f80767f6479736a68646465514b503d3c2a26091631281d27200e26','1b2914161526241f2d20071c00000000000000000f0c0a000000000000000000020000001d0000000002180e002000000400001e150e170b00000317','0c190227001f0500443242352c373738642b34634c5475525290548a7557803f5f5146353c451202022b3332250c143d0c0000000000000000008692','a088b2009d91818388646d626a535a5063575545689cbbb8b9acaba3909d8888847b7d779493dac3d0b5c6baaba786947f737577686b645f5e435352','4c4e8f6c7c7985977f82827667675d574c4e3d441c3920233e4b1f003601161d0320170e0015080610011d000b0a0c060804161b14080d261600d7e8','df00cad7b5ad99a29284897e716b66655f615452514546433a393339282f232c201f0c16141f1915081e0a0d170b19110a1410101211140d0e1a081a','1c16161018000a150014141210141e0c0000000000000000000000000000981501000060747a647f4b623a434a3f3c312d2c3425282d2620001a1e13','111610061002000000000007000b02090600000000000000000000000000a19b9f790290867b736770735c607b637859736664625c5752554a4c4141','3c3538382a29292914211a14251a110a11130c0c0000000000000008000000000000000000000000000058466400000042503c503848345b5f61615f','63596155584f4d45453f3d343637292828202c2029220f6347071d22764046561c0c56384c0f67786f55685c545441534b3f463a3839302f2c29272a','21211e1d1a1213140a0a440810070f08002d322d312b2537292926240a412a4c33363e36374b3b2e342a223021192225191a1a11120c1e0b14064a0c','000000000000000000000000502a2329232a112d0016161414040a060804000000876e85000000004979005e4c0000483137353527202e212b171a1e','1f1c071018080d14010708000e0400000000000000002f262f24131a1d1b16101010000000000000000000636b5e775d0244844f5476796c5d567468','5057575b513f4d48454136392f40362f2c2d1d2d1e1d2f06db000408160a0611006b7589857d99dfdfdbbcc2aaadb2b2a6c98e95988fa7868f768e71','6f6c69626151514e4f4d584c47484640372f2a35232e2d2c23292c283047414a2c392c4036262d2c34272522272a1b22291f12300f0e0f0a0f0f3106','1c022c1a2a2e1c1e200a26001b1d067b4c4ccdb5000c06debea8ac999ea88a8c9277637d56c7d9c45c6fc3969f978e6a8959bd506056b0a5a4908d8c','7c6932697674646764624e514746444741413d32333a2d2b2a253524131b2a0e1515130c123b000c360e00011c791f211c2601744d5b3719855042a1','4644a2737a66756a575a62624d4a435944403a433331302d2c2e2b2a29203f0b161916182321291b1b211e1c1a1a1d1020020e04020200c4d500ad9b','c9080086847978776b64534f59534f4046483a3525323d242c9d2410142d040069b901006f6367626c000054585342453b3a3b38382f332c2c2d2226','202b21232b2d213b2535432f333724213c272c1a350b14241f1b2209251a25062c1d1f27130b1b10100c140a12990b0b20151e0a81697a6f68626706','595b5a5f50514e59454946495f504a4b4138332851322c3c22262c32726f5b635d4951484a46453e453f3635363535333529282123231c0e0d150a1f','101006504842491b273a302e30066e9e3e1e7e71b7634a9cc0ac7b99a8868485726d68615055695047493f3538311e2a2d262b272826221f27282c19','211c1a150e140e100e0e3242090f3c2d5b492b49354f4b2f3f3036232c202408266417151515130f1d064f4f4c424242463a443a38393c2d26432610','2a1e12121a1e00888181108876666e67485e63515b5758625272555e504d484f3e36523e364f3b8163517e4284666054444a373b3624233f2820352b','1c2529332c0433221e0c26180c15111730263b1d0a381749141c3a474b40614c1865353fe5eac7c09cb88e9088767c6d625e4f4a4a4936443d424a45','4d4448352b423b1d2b1047403626441f211f1b125822143b3e34405656262c0c4e333345394939403a313f30262c0c352f3f2d45151d353130201822','4c1a1c0436332d5f4b292e143b3b630c3e3030342828282625292b2f2727220d3613172f16181c191a0d310418164f2d1f2c1d1d10320f0d09494b61','2e2f3c393331254176c3abc6c5bcb0b0aab3beaca8a09fa0a39681835a5f6945727b5a7255185b73517155504e3339411a261526191e262a171f2021','4744312a2d1d1d1d2930354844453b3c3a3138362e333b3b39353639424a4855786e6598cac1d0b8a9989ead99e2be94c9cdddd6d5c7c0b57c7cb162','5f5d584a595b505a695972596e63816c746f6f706d5261606d56525d5c5a61609b7e857f8ba77365ae2c2b272a404a4c33374550555d608c917d7584','a1a6ccb8b4ce9ea0a495a19db0b1a3601b282930181f2a1617683e35314b3f48435f8f7575717980847a647b777b7d716d635f67897f615f72799694','7776908d83879289908db25964606361006f201c1e94105d1d4b403554261b70286960596890798f81b093a70c973b303b6a2d083b1c41260a23353c','362c0c41370f30281b304b4e06354308194c48170d180c1b49261a1e1925250b231f150f57134e22214d531041263664531d0b3c3868323d5b454529','212b47383703615246436d5e38405a415932524a3d4b513b3f564648396435394c4456596e385b59652459596263342b603a2f6d4a3d3b594a4a3447','4d42376c424e603f5964766c535295846d9286aea097af816e907c7d8d8f9e8339150690231e3950044100593511173721112412523c2d0a2f2e344b','273f39454d5253595d5d657c746e6b6b6a64677e7180877875867d8677847e9991b392636163635e786974887f88a29189bd83899193141b1f2a161b','2f2d2f44483f3d3b3f3b3f4d36000a2e5b2b2b2a281c2c33311d37383d3e3f8c3f5547534e4c4c5442526049354934412e04084e4a111b081a141028','181b3f242f1e16140a0c0e0a0e0828101e0e1c370b09232112140e0e0c10120b0d0d10150e17130e19241b1f2330193522343520422b44404e405543','633d1925232b6523262c3538304138534a394839523c4737443f1c005147494d514f6300047c0e0b010d1015241a111e2a3323293c2d3d00244e4243','435b0000109836000b030608041307080a0f0b0c0c0f111513181d1c1a27222526212e29343333424f2f493c44494c535d645965565562565b5c636d','7165946c868200241c3029330b3f37203e2c1e21211e1c3536302d3431303f40453c624050514e5e49504d5c5762595c654c75696e7576508a5a7700','2a1ba4290e331a2a363535383760044e395b3f61414f5f4300050f1205820a1728202125272a2e2841412e3a324434524e3a6647515c3e64634a4647','52483356524f60556b41706d71563e3e41384a4946534d4e536e576359746974816690828e869b99a2a2acb2c8d4d400020406070d070208080d1717','1f182403050c15170000020000061c0e0b0f11220b0d12252a1c212224171c40341b1d1d2424231f2529352a2d442f2f2f3032333b3e412446528055','575b50595253724e51514d414c4447686a6d2c1657645181708d758177142c403c383038343b51584f4b447a0000000000039a7884000011050e0c09','120c13221c231c11171410121619292c2f3a332d3d2e3d343553143c474b382b2a41171f3a312c302d2a36034d00000000000000000000002202000c','0002001800000028000000000f0e1022003722000000000000003b0100000000000000000000000000000000000400180317000c080f0d0000000000','00000000070300041211100a191819090c1b081726292f28233831262d372c3132353842362f3b592f4f4c5c2c4f00005c5000000000080707080708','050b0e120f171a09170c1923181b1a23212a2523382d3834384b2b563258524969516c399001005d6127393a320000085a4a3e000006001400001219','192121111f00001200000000000000020a060a10151b19162823212823192e322f3f373543303e5234333f3545182116391519191d35393829294c29','49024751407004005b5b697a5eaa0000080082b2000000000000000000000000000000000000000000000002120d051012191b20202b2c1a292e2c35','2f3228353b262c2729362f3353564644463e5c514130324f34008200010503020000000000000000000000000000001a0a080b1f021d1f0c2220293b','3f3434382e11110d1b5b0f140e1d1917202e1f262529352a3b3e3e42464f6b4b715c57637c806a79686666675c262c282c2a2f28282f3b413e3f4f51','44644772566d7765656354616f574634303431353f403e3e43423f414b473a515167445a5c6b6a837091818d75737691667d3827282829380c0e060b','0d180c241f080617411f0a1b222e533e482f43584f7478588d6075a6b09ca1819464584841414641454150440c1a1012222616121222080c2f0c3215','15341e2f0f501833212412421a1e283a360c3c2e4a1d331a4a0a270626170c27391f061a080c0c0a080e140a0c0d090e10082b060f04151a06520a08','2e2a14060d1f053504220a14352f0b0b0d0f0b0d090f0d0a0c0c0c0a0c0a0a0a0e1a080c0a09090c070b270515030e2f0b051d0708142820160a0806','0e09040b091406024c0c030500530900080443493b393a39530054493f3b0f00305132333f4828240002040c000004003c0000000100000103030000','002a002e000007103342151811240e1c1c1b272d4d325132502a3125303130454336302d2b2a212019232a1e131b1a1a1a0515191d1f1f2214121917'].join('');
+    const BURST={color:'#ff0000',outline:{base:36,step:0.25},text:{color:'#fff000',rotate:0.17,em:{1:55.5,2:52.5,3:46.2},sx:0.97,track:0.03,dx:-2.7,dy:0.4},solo:{h1:{x:497,y:292,gap:8,rise:0.4,scale:1,maxX:548,limits:[0,1]},h2:{x:550,y:338,scale:0.9,maxX:552,em:0.95,beside:0,limits:[1]},h3:{x:557,y:385,scale:0.89,maxX:560,beside:1,limits:[0]}},multi:{h1:{dx:102.5,y:277,scale:0.89,maxX:548,limits:[0]},h2:{dx:22,y:356,scale:0.73,maxX:565,limits:[0],lineEnd:22},h3:{gap:10,y:430,scale:0.71,maxX:565,limits:[0]}},triple:{h1:{dx:102.5,y:278,scale:0.73,maxX:548,em:1.06,limits:[0]},h2:{y:351,scale:0.73,maxX:565,em:1.06,limits:[]},h3:{gap:10,y:425,scale:0.77,maxX:565,em:1.06,limits:[0]}},keep:6};
+    const GOTHIC_MB101={family:'A-OTF Gothic MB101 Pro',face:'Ichigeki Gothic MB101',files:[[500,'Medium'],[600,'DeBold'],[700,'Bold'],[800,'Heavy'],[900,'Ultra']]};
+    const GOTHIC_LOCAL={family:'Hiragino Sans',heavy:[700,800,900]},GOTHIC_BUNDLED={family:GOTHIC_LOCAL.family,face:'Ichigeki Hiragino Sans',weights:[500,600,700,800,900]};
+    const GOTHIC_WEB={family:'Noto Sans JP',face:'Ichigeki Noto Sans JP',weight:(w)=>w<=500?400:w<=750?700:900};
+    const MINCHO_CHAIN=[{family:'Hiragino Mincho ProN',weight:600,lighter:300},{family:'YuMincho',weight:800,lighter:500},{family:'Toppan Bunkyu Midashi Mincho',weight:800}];
+    const MINCHO_WEB={family:'Noto Serif JP',face:'Ichigeki Noto Serif JP',weight:900},DIGITS_FAMILY='Albert Sans';
+    const NOTO_CSS='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@900&display=block';
 
-    const charPathMap = {
-      "ico_tra_ishii": "ishii",
-      "ico_tra_kenta": "kenta",
-      "ico_tra_t": "t",
-      "ico_tra_j": "j",
-      "ico_tra_z": "z",
-      "ico_tra_e": "e",
-      "ico_tra_h": "h",
-      "ico_tra_n": "n",
-      "ico_tra_u": "u",
-      "ico_tra_o": "o",
-      "ico_tra_y": "y",
-      "ico_tra_m": "m",
-      "ico_tra_c": "c",
-      "ico_tra_k": "k",
-      "ico_tra_santa": "santa",
-      "ico_tra_w": "w",
-      "ico_tra_x": "x",
-      "ico_tra_kuromaku": "kuromaku",
-      "ico_tra_ouji": "ouji",
-      "ico_tra_local": "local",
-      "ico_tra_hokkaido": "hokkaido",
-      "ico_bakuro": "" // 参加者限定の時はリンクなし
-    };
+    let fonts=null,albertP=null,mb101P=null,mb101Ready=false,hiraP=null,notoP=null,burstPath=null,profileCtx=null;
+    const imageCache=new Map(),metricCache=new Map(),profileCache=new Map();
+    const measureCtx=document.createElement('canvas').getContext('2d');
 
-    function toHalfWidth(str) {
-      if (!str) return "";
-      return str.replace(/[０-９Ａ-Ｚａ-ｚ（）]/g, function(s) {
-        return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
-      }).replace(/[～〜]/g, "~");
+    function hasFace(family,weight,lighter){
+      const c=document.createElement('canvas').getContext('2d'),probe='mmmmmmmmmmlli1WQ0123456789AaBbあア漢';
+      const w=(wt,fam)=>{c.font=`${wt} 72px ${fam}`;return c.measureText(probe).width;};
+      if(!['monospace','serif','sans-serif'].some((g)=>Math.abs(w(weight,`'${family}', ${g}`)-w(weight,g))>0.01))return false;
+      return lighter===undefined||Math.abs(w(weight,`'${family}'`)-w(lighter,`'${family}'`))>0.01;
     }
-
-    function parseAmountToValue(numStr) {
-      if (!numStr) return 0;
-      let clean = numStr.replace(/円/g, "").replace(/\s+/g, "").trim();
-      let total = 0;
-      if (clean.includes("万")) {
-        let parts = clean.split("万");
-        let man = parseInt(parts[0], 10) || 0;
-        let rest = parseInt(parts[1], 10) || 0;
-        total = man * 10000 + rest;
-      } else {
-        total = parseInt(clean, 10) || 0;
-      }
-      return total;
+    function pickFonts(){
+      const ok=(f,wt,l)=>hasFace(f,wt,l),H=GOTHIC_LOCAL.heavy;
+      const mb=mb101Ready&&ok(GOTHIC_MB101.face,H[2]);
+      const gl=!mb&&ok(GOTHIC_LOCAL.family,H[2],H[1])&&ok(GOTHIC_LOCAL.family,H[1],H[0]);
+      const gb=!mb&&!gl&&ok(GOTHIC_BUNDLED.face,H[2],H[1])&&ok(GOTHIC_BUNDLED.face,H[1],H[0]);
+      const m=MINCHO_CHAIN.find((f)=>ok(f.family,f.weight,f.lighter));
+      return {gothic:mb?GOTHIC_MB101.family:gl||gb?GOTHIC_LOCAL.family:GOTHIC_WEB.family,gothicFace:mb?GOTHIC_MB101.face:gl?GOTHIC_LOCAL.family:gb?GOTHIC_BUNDLED.face:GOTHIC_WEB.face,gothicWeb:!mb&&!gl&&!gb,mincho:m?m.family:MINCHO_WEB.family,minchoFace:m?m.family:MINCHO_WEB.family,minchoWeight:m?m.weight:MINCHO_WEB.weight,minchoWeb:!m};
     }
-
-    function generateOutput() {
-      const rawText = document.getElementById('rawInput').value;
-      const charKey = document.getElementById('character').value;
-      const customInfo = document.getElementById('customInfo').value;
-      const limited = document.getElementById('limited')?.checked || false;
-      const dendou = document.getElementById('dendou')?.checked || false;
-      const graded = document.getElementById('graded')?.checked || false;
-      const gradedName = document.getElementById('gradedName')?.value.trim() || "";
-      
-      const charDisplayName = charNameMap[charKey] || "Uトラ";
-      const charPath = charPathMap[charKey];
-      
-      let dateLine = "";
-      let raceTitleLine = "";
-      let horses = [];
-      let payoutsList = [];
-
-      const lines = rawText.split('\n').map(l => l.trim()).filter(l => l !== "");
-
-      for (let i = 0; i < lines.length; i++) {
-        let line = lines[i];
-        if (line.includes("月") || line.includes("年") || line.includes("日") || line.includes("(土)") || line.includes("(日)") || line.includes("(祝)")) {
-          dateLine = line;
-        } 
-        else if (line.startsWith("『") || line.includes("『")) {
-          raceTitleLine = line.replace(/[『』]/g, "").replace(/サラ系/g, "");
+    function loadFaces(key,list){
+      if(key==='a'&&!albertP){const f=new FontFace(DIGITS_FAMILY,`url("${assetUrl('fonts/AlbertSans-wght.ttf')}")`,{weight:'100 900'});albertP=f.load().then((x)=>document.fonts.add(x),()=>albertP=null);}
+      if(key==='m'&&!mb101P){const fs=list.map(([w,s])=>new FontFace(GOTHIC_MB101.face,`url("${assetUrl(`fonts/GothicMB101Pro-${s}.woff2`)}")`,{weight:String(w),display:'block'}));mb101P=Promise.all(fs.map((x)=>x.load())).then((ls)=>{ls.forEach((x)=>document.fonts.add(x));mb101Ready=true;},()=>mb101P=null);}
+      if(key==='h'&&!hiraP){const fs=list.map((w)=>new FontFace(GOTHIC_BUNDLED.face,`url("${assetUrl(`fonts/HiraginoSans-W${w/100}.woff2`)}")`,{weight:String(w),display:'block'}));hiraP=Promise.all(fs.map((x)=>x.load())).then((ls)=>{ls.forEach((x)=>document.fonts.add(x));},()=>hiraP=null);}
+      return key==='a'?albertP:key==='m'?mb101P:hiraP;
+    }
+    function loadNoto(){
+      if(!notoP)notoP=fetch(NOTO_CSS,{credentials:'omit'}).then((r)=>{if(!r.ok)throw 0;return r.text();}).then((css)=>{
+        const faces=[];
+        for(const rule of css.matchAll(/@font-face\s*\{([^}]*)\}/g)){
+          const prop=(n)=>(new RegExp(`(?:^|;)\\s*${n}\\s*:\\s*([^;]*)`).exec(rule[1])||[])[1]?.trim()||'';
+          const web=[GOTHIC_WEB,MINCHO_WEB].find((w)=>w.family===prop('font-family').replace(/^(['"])(.*)\1$/,'$2'));
+          const url=(/^url\(\s*(['"]?)(https:\/\/fonts\.gstatic\.com\/[\w\-./%]+)\1\s*\)/.exec(prop('src'))||[])[2];
+          const wt=prop('font-weight'),rg=prop('unicode-range');
+          if(web&&url&&/^\d+$/.test(wt)&&/^[\sUu+0-9a-fA-F?,-]*$/.test(rg)){const f=new FontFace(web.face,`url("${url}")`,{weight:wt,unicodeRange:rg||undefined,display:'block'});document.fonts.add(f);faces.push(f);}
         }
-        else if (/^[◎◯〇▲△★].+/.test(line)) {
-          let mark = line.charAt(0);
-          if (mark === "★") mark = "△";
-          let horseName = line.substring(1).trim();
-          let popNum = "";
-          
-          if (i + 1 < lines.length && (lines[i+1].includes("人気") || lines[i+1].includes("人気・"))) {
-            let nextLine = toHalfWidth(lines[i+1]);
-            let popMatch = nextLine.match(/(\d+)人気/);
-            if (popMatch) {
-              popNum = popMatch[1];
-            }
-            i++;
+        if(!faces.length)throw 0;
+      }).catch(()=>notoP=null);
+      return notoP;
+    }
+    const fontCss=(role,wt,px)=>role==='digits'?`${wt} ${px}px '${DIGITS_FAMILY}'`:role==='mincho'?`${fonts.minchoWeight} ${px}px '${fonts.minchoFace}'`:`${fonts.gothicWeb?GOTHIC_WEB.weight(wt):wt} ${px}px '${fonts.gothicFace}'`;
+    const labelText=(t)=>{const c=Array.from(t.replace(/[!-~]/g,(s)=>String.fromCharCode(s.charCodeAt(0)+0xfee0)));return c.length===2?`${c[0]} ${c[1]}`:c.join('');};
+    async function loadFonts(d){
+      await Promise.all([loadFaces('a'),loadFaces('m',GOTHIC_MB101.files)]);
+      fonts=pickFonts();
+      if(fonts.gothicWeb)await loadFaces('h',GOTHIC_BUNDLED.weights);
+      fonts=pickFonts();
+      if(fonts.gothicWeb||fonts.minchoWeb)await loadNoto();
+      const ht=d.horses.map((h)=>`${h.mark}${h.name}（${h.pop}人気・単勝${h.odds}倍）`).join('');
+      const want=[['gothic',DATE.weight,d.date+d.race],['gothic',H1.weight,ht],['gothic',H23.weight,ht],['gothic',PAY.label.weight,d.payouts.map((p)=>labelText(p.type)).join('')],['gothic',PAY.hit.weight,'的中'],['gothic',PAY.amount.units.weight,'万円'],['digits',900,'0123456789']];
+      const badges=d.horses.map((h)=>h.badge||'').join('');
+      if(badges)want.push(['mincho',0,badges]);
+      await Promise.allSettled(want.map(([r,w,t])=>document.fonts.load(fontCss(r,w,40),t)));
+    }
+    function loadImage(url,label){
+      if(!imageCache.has(url)){
+        const p=new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=()=>rej(new Error(`画像（${label}）を読み込めませんでした。`));img.src=url;}).then((img)=>img.decode?img.decode().then(()=>img,()=>img):img);
+        p.catch(()=>imageCache.delete(url));imageCache.set(url,p);
+      }
+      return imageCache.get(url);
+    }
+    const str=(v)=>typeof v==='number'&&Number.isFinite(v)?String(v):typeof v==='string'?v.trim():'';
+    const half=(s)=>s.replace(/[\uff01-\uff5e]/g,(c)=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/\u3000/g,' ');
+    function normalize(data){
+      const errors=[],src=data&&typeof data==='object'?data:{};
+      const d={layout:'',header:str(src.header),frame:str(src.frame)||'white',title:str(src.title)||'white',date:str(src.date),race:str(src.race),horses:[],payouts:[]};
+      if(!HEADERS.some((h)=>h.id===d.header))errors.push('見出し（header）が不正です。');
+      if(!FRAMES.some((f)=>f.id===d.frame))errors.push('枠（frame）が不正です。');
+      if(!TITLES.some((t)=>t.id===d.title))errors.push('文字色（title）が不正です。');
+      if(!d.date)errors.push('日付（date）を入れてください。');
+      const horses=Array.isArray(src.horses)?src.horses:[];
+      if(!HORSE_COUNTS.includes(horses.length))errors.push('馬は2〜3頭にしてください。');
+      horses.slice(0,3).forEach((h0,i)=>{
+        const h=h0&&typeof h0==='object'?h0:{};
+        const pop=half(str(h.pop)).replace(/\s+/g,'').replace(/(番人気|人気)$/,'');
+        const odds=half(str(h.odds)).replace(/\s+/g,'').replace(/^単勝/,'').replace(/倍$/,'');
+        const horse={mark:str(h.mark),name:str(h.name),pop:str(h.pop),odds:str(h.odds),highlight:h.highlight===true||h.highlight==='true'};
+        if(Array.from(horse.mark).length!==1)errors.push(`${i+1}頭目の印が不正です。`);
+        if(!horse.name)errors.push(`${i+1}頭目の馬名を入れてください。`);
+        if(/^[0-9]{1,2}$/.test(pop)&&Number(pop)>=1)horse.pop=Number(pop);
+        if(/^[0-9]+(\.[0-9]+)?$/.test(odds))horse.odds=odds;
+        const badge=str(h.badge);if(badge)horse.badge=badge.slice(0,BADGE_MAX);
+        d.horses.push(horse);
+      });
+      const payouts=Array.isArray(src.payouts)?src.payouts:[];
+      if(payouts.length<1||payouts.length>3)errors.push('配当は1〜3行にしてください。');
+      payouts.slice(0,3).forEach((p0)=>{
+        const p=p0&&typeof p0==='object'?p0:{};
+        let amount=half(str(p.amount)).replace(/[\s,]/g,'').replace(/円$/,'');
+        if(/^[0-9]{5,}$/.test(amount))amount=`${amount.slice(0,-4)}万${amount.slice(-4)}`;
+        const man=/^([0-9]+)万([0-9]{0,3})$/.exec(amount);if(man)amount=`${man[1]}万${man[2].padStart(4,'0')}`;
+        d.payouts.push({type:half(str(p.type)).replace(/\s+/g,''),amount:amount||'0'});
+      });
+      d.layout=Object.keys(LAYOUTS).find((k)=>LAYOUTS[k]===d.payouts.length)||'single';
+      return {data:d,errors};
+    }
+    function metrics(role,wt,ch){
+      const font=fontCss(role,wt,100),key=`${font}|${ch}`;
+      let m=metricCache.get(key);
+      if(!m){measureCtx.font=font;const t=measureCtx.measureText(ch),ink=ch.trim()!==''&&t.actualBoundingBoxRight+t.actualBoundingBoxLeft>0;m={w:t.width/100,l:ink?-t.actualBoundingBoxLeft/100:0,r:ink?t.actualBoundingBoxRight/100:0,a:ink?t.actualBoundingBoxAscent/100:0,d:ink?t.actualBoundingBoxDescent/100:0,ink};metricCache.set(key,m);}
+      return m;
+    }
+    function inkProfile(role,wt,ch){
+      const font=fontCss(role,wt,100),key=`${font}|${ch}`;
+      let rows=profileCache.get(key);if(rows)return rows;
+      const W=300,H=200,ox=100,base=150;
+      if(!profileCtx){const c=document.createElement('canvas');c.width=W;c.height=H;profileCtx=c.getContext('2d',{willReadFrequently:true});}
+      profileCtx.setTransform(1,0,0,1,0,0);profileCtx.clearRect(0,0,W,H);profileCtx.font=font;profileCtx.textBaseline='alphabetic';profileCtx.textAlign='left';profileCtx.fillStyle='#000';profileCtx.fillText(ch,ox,base);
+      const d=profileCtx.getImageData(0,0,W,H).data;rows=new Map();
+      for(let y=0;y<H;y++){let l=-1,r=-1;for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>127){if(l<0)l=x;r=x+1;}if(l>=0)rows.set(y-base,[(l-ox)/100,(r-ox)/100]);}
+      profileCache.set(key,rows);return rows;
+    }
+    function inkDistance(a,b){
+      const pa=inkProfile(a.role,a.weight,a.ch),pb=inkProfile(b.role,b.weight,b.ch);let best=Infinity;
+      for(let Y=Math.min(a.y-a.size,b.y-b.size);Y<=Math.max(a.y+0.3*a.size,b.y+0.3*a.size);Y+=0.25){
+        const ra=pa.get(Math.round(((Y-a.y)/a.size)*100)),rb=pb.get(Math.round(((Y-b.y)/b.size)*100));
+        if(!ra||!rb)continue;
+        const d=(b.x+b.sx*b.size*rb[0]-b.skew*(Y-b.y))-(a.x+a.sx*a.size*ra[1]-a.skew*(Y-a.y));
+        if(d<best)best=d;
+      }
+      return best;
+    }
+    function shapeBox(shape,em){
+      if(shape.rings){const R=shape.rings[0][0]*em,cx=shape.adv*em/2,cy=shape.cy*em;return {l:cx-R,r:cx+R,a:cy+R,d:-(cy-R)};}
+      const t=shape.tri,cx=shape.adv*em/2;return {l:cx-t.w*em/2,r:cx+t.w*em/2,a:(t.bottom+t.h)*em,d:-t.bottom*em};
+    }
+    function withExtent(lay){
+      let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+      for(const g of lay.glyphs){if(!g.box)continue;const b=g.box;left=Math.min(left,g.x+b.l*g.sx-g.skew*b.d);right=Math.max(right,g.x+b.r*g.sx+g.skew*b.a);top=Math.min(top,g.y-b.a);bottom=Math.max(bottom,g.y+b.d);}
+      return Object.assign(lay,{left,right,top,bottom});
+    }
+    function layoutRuns(runs,x,base,skew){
+      const glyphs=[];let pen=x;
+      for(const run of runs){
+        pen+=run.gap||0;const y=base+(run.dy||0);
+        if(run.mark){const sh=MARK_SHAPES[run.mark],em=run.size;glyphs.push({shape:sh,mark:run.mark,x:pen,y,em,sx:run.sx||1,skew,box:shapeBox(sh,em)});pen+=sh.adv*em*(run.sx||1);continue;}
+        const tsume=run.tsume||0;let first=true;
+        for(const ch of Array.from(run.text)){
+          const m=metrics(run.role,run.weight,ch),s=run.size,sx=run.sx||1,lsb=m.ink?m.l:0,rsb=m.ink?m.w-m.r:0;
+          const g={ch,role:run.role,weight:run.weight,size:s,x:pen-tsume*lsb*s*sx,y,sx,skew,box:m.ink?{l:m.l*s,r:m.r*s,a:m.a*s,d:m.d*s}:null};
+          const prev=glyphs[glyphs.length-1];
+          if(first&&run.kern!==undefined&&g.box&&prev?.ch&&prev.box){const d=inkDistance(prev,g);if(Number.isFinite(d)){g.x+=run.kern-d;pen+=run.kern-d;}}
+          first=false;glyphs.push(g);pen+=(m.w-tsume*(lsb+rsb))*s*sx;
+        }
+      }
+      return withExtent({glyphs});
+    }
+    function squeeze(lay,x0,limit){if(lay.right<=limit)return;const f=Math.max(0.5,(limit-x0)/(lay.right-x0));for(const g of lay.glyphs){g.x=x0+(g.x-x0)*f;g.sx*=f;}withExtent(lay);}
+    function roundRect(ctx,x,y,w,h,r){ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+    function drawGlyphs(ctx,S,glyphs,style){
+      ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.lineJoin='round';ctx.miterLimit=2;
+      for(const g of glyphs){
+        ctx.setTransform(S*g.sx,0,-S*g.skew,S,S*(g.x+(style.dx||0)),S*(g.y+(style.dy||0)));
+        if(g.shape){
+          const sh=g.shape,em=g.em,cx=sh.adv*em/2;ctx.beginPath();
+          if(sh.rings){const cy=-sh.cy*em;for(const[R,t]of sh.rings){ctx.moveTo(cx+R*em,cy);ctx.arc(cx,cy,R*em,0,Math.PI*2);ctx.moveTo(cx+(R-t)*em,cy);ctx.arc(cx,cy,(R-t)*em,0,Math.PI*2);}}
+          else{const tr=sh.tri,w=tr.w*em,h=tr.h*em,yb=-tr.bottom*em;ctx.moveTo(cx,yb-h);ctx.lineTo(cx+w/2,yb);ctx.lineTo(cx-w/2,yb);ctx.closePath();}
+          if(style.stroke){ctx.strokeStyle=style.stroke;ctx.lineWidth=style.lineWidth;ctx.stroke();}else{ctx.fillStyle=style.fill;ctx.fill('evenodd');}
+          continue;
+        }
+        if(!g.box)continue;
+        ctx.font=fontCss(g.role,g.weight,g.size);
+        if(style.stroke){ctx.strokeStyle=style.stroke;ctx.lineWidth=style.lineWidth;ctx.strokeText(g.ch,0,0);}else{ctx.fillStyle=style.fill;ctx.fillText(g.ch,0,0);}
+      }
+      ctx.restore();
+    }
+    const bracketRuns=(h,wt,k,d,kn)=>[{text:'（',role:'gothic',weight:wt,size:k.size,sx:k.sx,tsume:k.tsume,kern:kn[0]},{text:String(h.pop),role:'gothic',weight:wt,size:d.size,sx:d.sx,tsume:d.tsume,dy:d.dy,kern:kn[1]},{text:'人気・単勝',role:'gothic',weight:wt,size:k.size,sx:k.sx,tsume:k.tsume,kern:kn[2]},{text:h.odds,role:'gothic',weight:wt,size:d.size,sx:d.sx,tsume:d.tsume,dy:d.dy,kern:kn[3]},{text:'倍）',role:'gothic',weight:wt,size:k.size,sx:k.sx,tsume:k.tsume,kern:kn[4]}];
+    const markRun=(m,wt,s,sx,gap)=>MARK_SHAPES[m]?{mark:m,size:s,sx,gap:gap||0}:{text:m,role:'gothic',weight:wt,size:s,sx,tsume:0,gap:gap||0};
+    function placeBursts(d,h1,h23){
+      const which=d.horses.map((h,i)=>h.badge?i:-1).filter((i)=>i>=0);
+      const table=which.length>2?BURST.triple:which.length>1?BURST.multi:BURST.solo;
+      const R1a=h1.lines[0].right,R1b=h1.lines[1].right,R1=Math.max(R1a,R1b);
+      const adv=(t)=>{const cs=Array.from(t);return cs.reduce((a,c)=>a+metrics('mincho',0,c).w,0)+BURST.text.track*(cs.length-1);};
+      return which.map((i)=>{
+        const text=d.horses[i].badge,rule=table[`h${i+1}`],rotate=BURST.text.rotate;
+        const em=(BURST.text.em[Array.from(text).length]||BURST.text.em[3])*(rule.em||1);
+        const half=(adv(text)*em*rule.scale*BURST.text.sx*Math.cos(rotate))/2;
+        let x,y=rule.y;
+        if(i===0&&table!==BURST.solo)x=R1a+rule.dx;
+        else if(i===0){x=Math.max(rule.x,R1+rule.gap+half);if(rule.rise)y-=Math.max(0,Math.min(rule.maxX,x)-rule.x)*rule.rise;}
+        else if(i===1)x=Math.max(rule.x!==undefined?rule.x:h23[0].line.right+(rule.dx||0),(table===BURST.solo?R1:R1b)+half+4);
+        else x=rule.x!==undefined?Math.max(rule.x,h23[0].line.right+half+4):h23[1].line.right+rule.gap+half;
+        return {i,text,x:Math.min(rule.maxX,x),y,scale:rule.scale,em,rotate,half,beside:rule.beside,limits:rule.limits,lineEnd:rule.lineEnd,adv:adv(text)};
+      });
+    }
+    function drawBurst(ctx,S,b){
+      if(!burstPath){const O=BURST.outline,K=BURST_OUTLINE.length/2;burstPath=new Path2D();for(let k=0;k<K;k++){const r=O.base+parseInt(BURST_OUTLINE.substr(2*k,2),16)*O.step,a=(2*Math.PI*k)/K;k?burstPath.lineTo(r*Math.cos(a),r*Math.sin(a)):burstPath.moveTo(r*Math.cos(a),r*Math.sin(a));}burstPath.closePath();}
+      ctx.save();ctx.setTransform(S*b.scale,0,0,S*b.scale,S*b.x,S*b.y);ctx.fillStyle=BURST.color;ctx.fill(burstPath);
+      const T=BURST.text,cs=Array.from(b.text);ctx.translate(T.dx,T.dy);ctx.rotate(b.rotate);ctx.scale(T.sx,1);
+      ctx.font=fontCss('mincho',0,b.em);ctx.textBaseline='alphabetic';ctx.textAlign='left';
+      measureCtx.font=fontCss('mincho',0,100);const mt=measureCtx.measureText(b.text),base=((mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/100/2)*b.em;
+      let x=(-b.adv*b.em)/2;ctx.fillStyle=T.color;
+      cs.forEach((c)=>{ctx.fillText(c,x,base);x+=(metrics('mincho',0,c).w+T.track)*b.em;});ctx.restore();
+    }
+    function layoutAmount(amount,ty){
+      const A=PAY.amount,D=A.digits,U=A.units,k=D.size*D.sx,digit=(c)=>metrics('digits',900,c);
+      const adv=(c)=>{const m=digit(c);return(m.w-D.tsume*(m.l+m.w-m.r))*k;},one=(a,b)=>a==='1'||b==='1'?A.one:0;
+      const cell=Math.max(...Array.from('0123456789').map(adv)),digitBase=ty+A.bottom-digit('0').d*D.size,unitBase=ty+A.bottom+A.unitDrop-metrics('gothic',U.weight,'円').d*U.size;
+      const at=amount.indexOf('万'),head=Array.from(at<0?'':amount.slice(0,at)),tail=Array.from(at<0?amount:amount.slice(at+1)),glyphs=[];
+      const put=(c,role,wt,s,sx,x,y)=>{const m=metrics(role,wt,c);glyphs.push({ch:c,role,weight:wt,size:s,x,y,sx,skew:0,box:{l:m.l*s,r:m.r*s,a:m.a*s,d:m.d*s}});};
+      const pens=[];let pen=one(tail[0]);tail.forEach((c,i)=>{if(i)pen+=one(tail[i-1],c);pens.push(pen);pen+=adv(c);});pen+=one(tail[tail.length-1]);
+      const tailLeft=-tail.length*cell,track=(tail.length*cell-pen)/tail.length;
+      tail.forEach((c,i)=>put(c,'digits',900,D.size,D.sx,tailLeft+pens[i]+track*(i+0.5)-D.tsume*digit(c).l*k,digitBase));
+      put('円','gothic',U.weight,U.size,U.sx,A.gaps[2],unitBase);
+      if(at>=0){const manX=tailLeft-A.gaps[1]-metrics('gothic',U.weight,'万').w*U.size*U.sx;put('万','gothic',U.weight,U.size,U.sx,manX,unitBase);const hl=manX-A.gaps[0]-head.length*cell;head.forEach((c,i)=>{const l=hl+i*cell;put(c,'digits',900,D.size,D.sx,l+(cell-adv(c))/2,digitBase);});}
+      return withExtent({glyphs});
+    }
+    async function render(canvas,data){
+      const {data:d,errors}=normalize(data);if(errors.length)throw new Error(errors.join(' '));
+      const S=WIDTH/NATIVE_W,outH=Math.round((HEIGHTS[d.layout]-(d.horses.length===2?HORSE_CUT:0))),H=outH/S;
+      const [headerImg,goldImg]=await Promise.all([loadImage(assetUrl(`assets/headers/${d.header}.png`),`見出し ${d.header}`),loadImage(assetUrl('assets/gold.png'),'assets/gold.png'),loadFonts(d)]);
+      const dateLay=layoutRuns([{text:d.date,role:'gothic',weight:DATE.weight,size:DATE.size,sx:DATE.sx,tsume:DATE.tsume},...(d.race?[{text:d.race,role:'gothic',weight:DATE.weight,size:DATE.size,sx:DATE.sx,tsume:DATE.tsume,gap:DATE.gap}]:[])],DATE.x,DATE.base,DATE.skew);
+      squeeze(dateLay,DATE.x,RIGHT_LIMIT);
+      const h1={lines:[layoutRuns([markRun(d.horses[0].mark,H1.weight,H1.line1.size,1),{text:d.horses[0].name,role:'gothic',weight:H1.weight,size:H1.line1.size,sx:H1.line1.sx,tsume:H1.line1.tsume,gap:H1.line1.markGap}],H1.line1.x,H1.line1.base,H1.skew),layoutRuns(bracketRuns(d.horses[0],H1.weight,H1.line2.kanji,H1.line2.digits,H1.line2.kern),H1.line2.x,H1.line2.base,H1.skew)],x0:[H1.line1.x,H1.line2.x]};
+      const h23=d.horses.slice(1).map((h,k)=>{const L=H23.lines[k],br=bracketRuns(h,H23.weight,H23.kanji,H23.digits,H23.kern);br[0].gap=H23.nameGap;return {mark:layoutRuns([markRun(h.mark,H23.weight,H23.name.size,1)],H23.markX,L.base,H23.skew),line:layoutRuns([{text:h.name,role:'gothic',weight:H23.weight,size:H23.name.size,sx:L.nameSx,tsume:H23.name.tsume},...br],H23.nameX,L.base,H23.skew)};});
+      const bursts=placeBursts(d,h1,h23);
+      const limitFor=(i,line)=>{let lim=RIGHT_LIMIT;for(const b of bursts)if((b.beside===undefined?b.i:b.beside)===i&&b.limits.includes(line))lim=Math.min(lim,b.x-(b.lineEnd===undefined?b.half+BURST.keep:b.lineEnd));return lim;};
+      h1.lines.forEach((ln,k)=>squeeze(ln,h1.x0[k],limitFor(0,k)));
+      h23.forEach((h,k)=>squeeze(h.line,H23.nameX,limitFor(k+1,0)));
+
+      canvas.width=WIDTH;canvas.height=outH;const ctx=canvas.getContext('2d');
+      ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,NATIVE_W,H);
+      ctx.beginPath();roundRect(ctx,0,0,NATIVE_W,H,FRAME.outerR);ctx.fillStyle='#ffffff';ctx.fill();
+      const o=FRAME.ring,i=o+FRAME.ringW;ctx.beginPath();roundRect(ctx,o,o,NATIVE_W-2*o,H-2*o,FRAME.ringR);ctx.fillStyle='#000000';ctx.fill();
+      const fill=FRAME_FILL[d.frame]||FRAME_FILL.white;
+      if(Array.isArray(fill)){const g=ctx.createLinearGradient(0,0,NATIVE_W,0);for(const[x,c]of fill)g.addColorStop(x/NATIVE_W,c);ctx.fillStyle=g;}else ctx.fillStyle=fill;
+      ctx.beginPath();roundRect(ctx,i,i,NATIVE_W-2*i,H-2*i,FRAME.innerR);ctx.fill();
+      ctx.beginPath();roundRect(ctx,BODY.x,BODY.y,BODY.w,H-BODY.bottom-BODY.y,BODY.r);ctx.fillStyle='#000000';ctx.fill();
+      ctx.save();ctx.beginPath();roundRect(ctx,HEADER.x,HEADER.y,HEADER.w,HEADER.h,HEADER.r);ctx.clip();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(headerImg,HEADER.x,HEADER.y,HEADER.w,HEADER.h);ctx.restore();
+      ctx.save();ctx.beginPath();roundRect(ctx,BODY.x,BODY.y,BODY.w,H-BODY.bottom-BODY.y,BODY.r);ctx.clip();bursts.forEach((b)=>drawBurst(ctx,S,b));ctx.restore();
+      drawGlyphs(ctx,S,dateLay.glyphs,{fill:DATE.shadow,dx:1,dy:1});drawGlyphs(ctx,S,dateLay.glyphs,{fill:DATE.color});
+      d.horses.slice(1).forEach((h,k)=>{const tone=h.highlight?'yellow':'white',gs=h23[k].mark.glyphs.concat(h23[k].line.glyphs);drawGlyphs(ctx,S,gs,{fill:H23.shadow[tone],dx:1,dy:1});drawGlyphs(ctx,S,gs,{fill:H23.color[tone]});});
+      const g1=h1.lines[0].glyphs.concat(h1.lines[1].glyphs);
+      for(let k=0;k<2;k++)drawGlyphs(ctx,S,g1,{stroke:H1.outline,lineWidth:H1.outlineW*2});
+      drawGlyphs(ctx,S,g1,{fill:H1.color});
+      const top=PAY.tagY-(d.horses.length===2?HORSE_PITCH:0);
+      const rows=d.payouts.map((p,row)=>{
+        const ty=top+PAY.pitch*row,tx=PAY.tagX;ctx.setTransform(S,0,0,S,0,0);ctx.fillStyle=PAY.tagColor;ctx.fillRect(tx,ty,PAY.tagW,PAY.tagH);
+        ['的','中'].forEach((ch,k)=>{const m=metrics('gothic',PAY.hit.weight,ch),s=PAY.hit.size,g=[{ch,role:'gothic',weight:PAY.hit.weight,size:s,sx:1,skew:0,x:tx+PAY.hit.x-m.l*s+(PAY.hit.w-(m.r-m.l)*s)/2,y:ty+PAY.hit.y[k]+m.a*s+(PAY.hit.h-(m.a+m.d)*s)/2,box:{}}];drawGlyphs(ctx,S,g,{stroke:PAY.hit.color,lineWidth:PAY.hit.bold*2});drawGlyphs(ctx,S,g,{fill:PAY.hit.color});});
+        const Lb=PAY.label,lab=withExtent({glyphs:Array.from(labelText(p.type)).map((ch,k)=>{const m=metrics('gothic',Lb.weight,ch);return{ch,role:'gothic',weight:Lb.weight,size:Lb.size,sx:1,skew:0,x:Lb.x+(k+(1-m.w)/2)*Lb.size,y:0,box:m.ink?{l:m.l*Lb.size,r:m.r*Lb.size,a:m.a*Lb.size,d:m.d*Lb.size}:null};})});
+        const ldy=ty+Lb.mid-(lab.top+lab.bottom)/2;lab.glyphs.forEach((g)=>{g.y+=ldy;});withExtent(lab);drawGlyphs(ctx,S,lab.glyphs,{fill:Lb.color});
+        const amt=layoutAmount(p.amount,ty);amt.glyphs.forEach((g)=>{g.x+=tx+PAY.amount.right-amt.right;});withExtent(amt);
+        return {amt,ty,fit:amt.left<lab.right+PAY.amount.labelGap?(amt.right-(lab.right+PAY.amount.labelGap))/(amt.right-amt.left):1};
+      });
+      const f=Math.min(...rows.map((r)=>r.fit));
+      rows.forEach(({amt,ty})=>{
+        if(f<1){const x0=amt.right;amt.glyphs.forEach((g)=>{g.x=x0+(g.x-x0)*f;g.sx*=f;});withExtent(amt);}
+        const G=PAY.amount.gold,pad=4,x0=Math.floor((amt.left-pad)*S),y0=Math.floor(ty*S),w=Math.ceil((amt.right+pad)*S)-x0,h=Math.ceil((ty+PAY.tagH+6)*S)-y0;
+        const off=document.createElement('canvas');off.width=Math.max(1,w);off.height=Math.max(1,h);const o=off.getContext('2d');
+        drawGlyphs(o,S,amt.glyphs.map((g)=>({...g,x:g.x-x0/S,y:g.y-y0/S})),{fill:'#ffffff'});
+        o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-in';
+        const gw=Math.max(G.w,amt.right+G.right-amt.left+2);o.imageSmoothingEnabled=true;o.imageSmoothingQuality='high';
+        o.drawImage(goldImg,(amt.right+G.right-gw)*S-x0,(ty+G.top)*S-y0,gw*S,G.h*S);
+        ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(off,x0,y0);
+      });
+      ctx.setTransform(1,0,0,1,0,0);
+    }
+    window.IchigekiCard={render,toBlob:(c)=>new Promise((res,rej)=>c.toBlob((b)=>b?res(b):rej(new Error('PNG生成失敗')),'image/png')),fontInfo:()=>({gothic:fonts?.gothic||'Noto Sans JP',mincho:fonts?.mincho||'Noto Serif JP',digits:DIGITS_FAMILY})};
+  })();
+  </script>
+
+  <script>
+    const charNameMap={"ico_tra_ishii":"石井代表","ico_tra_kenta":"マンダケンタ","ico_tra_t":"Ｔトラ","ico_tra_j":"Ｊトラ","ico_tra_z":"Ｚトラ","ico_tra_e":"Ｅトラ","ico_tra_h":"Ｈトラ","ico_tra_n":"Ｎトラ","ico_tra_u":"Uトラ","ico_tra_o":"Ｏトラ","ico_tra_y":"Ｙトラ","ico_tra_m":"Ｍトラ","ico_tra_c":"Ｃトラ","ico_tra_k":"Ｋトラ","ico_tra_santa":"Mr.サンタ","ico_tra_w":"Ｗトラ","ico_tra_x":"Ｘトラ","ico_tra_kuromaku":"黒幕","ico_tra_ouji":"暴露王子","ico_tra_local":"チームトゥインクル","ico_tra_hokkaido":"チーム北海道","ico_bakuro":"参加者限定"};
+    const charPathMap={"ico_tra_ishii":"ishii","ico_tra_kenta":"kenta","ico_tra_t":"t","ico_tra_j":"j","ico_tra_z":"z","ico_tra_e":"e","ico_tra_h":"h","ico_tra_n":"n","ico_tra_u":"u","ico_tra_o":"o","ico_tra_y":"y","ico_tra_m":"m","ico_tra_c":"c","ico_tra_k":"k","ico_tra_santa":"santa","ico_tra_w":"w","ico_tra_x":"x","ico_tra_kuromaku":"kuromaku","ico_tra_ouji":"ouji","ico_tra_local":"local","ico_tra_hokkaido":"hokkaido","ico_bakuro":""};
+    const charToHeaderId={ico_tra_u:"utora",ico_tra_o:"otora",ico_tra_m:"mtora",ico_tra_c:"ctora",ico_tra_y:"ytora",ico_tra_h:"htora",ico_tra_k:"ktora",ico_tra_n:"ntora",ico_tra_x:"xtora",ico_tra_t:"ttora",ico_tra_e:"etora",ico_tra_j:"jtora",ico_tra_santa:"santa",ico_tra_kuromaku:"kuromaku",ico_tra_hokkaido:"hokkaido",ico_tra_local:"twinkle",ico_tra_kenta:"mandakenta"};
+    let lastFileBaseName="hitcard";
+    function toHalfWidth(str){if(!str)return"";return str.replace(/[０-９Ａ-Ｚａ-ｚ（）]/g,(s)=>String.fromCharCode(s.charCodeAt(0)-0xFEE0)).replace(/[～〜]/g,"~");}
+    function parseAmountToValue(numStr){if(!numStr)return 0;const clean=numStr.replace(/円/g,"").replace(/\s+/g,"").trim();if(clean.includes("万")){const[man,rest]=clean.split("万");return(parseInt(man,10)||0)*10000+(parseInt(rest,10)||0);}return parseInt(clean,10)||0;}
+    function calcBadge(oddsText){const o=parseFloat(String(oddsText||"").replace(/[^\d.]/g,""));if(!Number.isFinite(o))return"";if(o>=100)return"超鬼穴";if(o>=50)return"鬼穴";if(o>=30)return"爆穴";if(o>=20)return"大穴";if(o>=10)return"穴";return"";}
+    function formatDate4Y(dateLine){const t=toHalfWidth(dateLine).replace(/（[^）]*）|\([^)]*\)/g,"").trim();const m=/^(?:(\d{2,4})年)?(\d{1,2})月(\d{1,2})日(.*)$/.exec(t);if(!m)return t;const y=m[1]?(m[1].length===2?`20${m[1]}`:m[1]):"2026";return `${y}年${m[2]}月${m[3]}日${m[4]||""}`;}
+    function parseRawInput(rawText){
+      let dateLine="",raceTitleLine="";const horses=[],payoutsList=[];
+      const lines=rawText.split('\n').map((l)=>l.trim()).filter((l)=>l!=="");
+      for(let i=0;i<lines.length;i++){
+        const line=lines[i];
+        if(line.includes("月")||line.includes("年")||line.includes("日")||line.includes("(土)")||line.includes("(日)")||line.includes("(祝)"))dateLine=line;
+        else if(line.startsWith("『")||line.includes("『"))raceTitleLine=line.replace(/[『』]/g,"").replace(/サラ系/g,"");
+        else if(/^[◎◯〇▲△★].+/.test(line)){
+          let mark=line.charAt(0);if(mark==="★")mark="△";
+          const horseName=line.substring(1).trim();let popNum="",oddsText="";
+          if(i+1<lines.length&&(lines[i+1].includes("人気")||lines[i+1].includes("人気・"))){
+            const nextLine=toHalfWidth(lines[i+1]);
+            popNum=nextLine.match(/(\d+)人気/)?.[1]||"";oddsText=nextLine.match(/単勝\s*([0-9.]+倍)/)?.[1]||"";i++;
           }
-          horses.push({ mark, horseName, popNum });
-        }
-        else if (line.includes("連単") || line.includes("連複") || line.includes("馬単") || line.includes("馬連") || line.includes("ワイド") || line.includes("単勝") || line.includes("複勝") || line.includes("３連単") || line.includes("３連複") || line.includes("3連単") || line.includes("3連複") || line.includes("馬　単") || line.includes("馬　連")) {
-          let halfLine = toHalfWidth(line);
-          let cleanLine = halfLine.replace(/[\s　]+/g, "");
-          
-          let kind = "";
-          if (cleanLine.includes("3連単") || cleanLine.includes("３連単")) kind = "３連単";
-          else if (cleanLine.includes("3連複") || cleanLine.includes("３連複")) kind = "３連複";
-          else if (cleanLine.includes("馬単")) kind = "馬単";
-          else if (cleanLine.includes("馬連")) kind = "馬連";
-
-          if (kind) {
-            let val = cleanLine.replace(/([3３]連単|[3３]連複|馬単|馬連)/g, "").replace(/的中/g, "").trim();
-            let numericVal = parseAmountToValue(val);
-            payoutsList.push({ kind, val, numericVal });
-          }
+          horses.push({mark,horseName,popNum,oddsText});
+        }else if(line.includes("連単")||line.includes("連複")||line.includes("馬単")||line.includes("馬連")||line.includes("ワイド")||line.includes("単勝")||line.includes("複勝")||line.includes("３連単")||line.includes("３連複")||line.includes("3連単")||line.includes("3連複")||line.includes("馬 単")||line.includes("馬 連")||line.includes("馬\u3000単")||line.includes("馬\u3000連")){
+          const cleanLine=toHalfWidth(line).replace(/[\s\u3000]+/g,"");
+          const kind=cleanLine.includes("3連単")||cleanLine.includes("３連単")?"３連単":cleanLine.includes("3連複")||cleanLine.includes("３連複")?"３連複":cleanLine.includes("馬単")?"馬単":cleanLine.includes("馬連")?"馬連":"";
+          if(kind){const val=cleanLine.replace(/([3３]連単|[3３]連複|馬単|馬連)/g,"").replace(/的中/g,"").trim();payoutsList.push({kind,val,numericVal:parseAmountToValue(val)});}
         }
       }
-
-      payoutsList.sort((a, b) => b.numericVal - a.numericVal);
-
-      let formattedDate = toHalfWidth(dateLine);
-      formattedDate = formattedDate
-        .replace(/^\d+年/, "")
-        .replace(/月/, "/")
-        .replace(/日/, "")
-        .replace(/Ｒ/g, "R")
-        .replace(/\s+/g, " ");
-      if (graded && gradedName) {
-        let datePart = formattedDate.replace(/\s+\S+$/, "").trim();
-        formattedDate = datePart + " " + gradedName + " ";
+      payoutsList.sort((a,b)=>b.numericVal-a.numericVal);
+      return {dateLine,raceTitleLine,horses,payoutsList};
+    }
+    async function drawHitCanvas(state){
+      const canvas=document.getElementById("hitCanvas"),notice=document.getElementById("canvasNotice");
+      const headerId=charToHeaderId[state.charKey]||"utora",frameId=state.frameType==="gold"?"gold":"white",titleId="white";
+      const parsedDate=formatDate4Y(state.dateLine)||"2026年12月30日";
+      const m=/^(\d{4}年\d{1,2}月\d{1,2}日)(.*)$/.exec(parsedDate);
+      const ymd=m?m[1]:parsedDate,restVenue=(m?m[2]:"").trim();
+      const hasGradedName=Boolean(state.graded&&state.gradedName);
+      const dateStr=hasGradedName?ymd:(restVenue?`${ymd} ${restVenue}`:ymd);
+      const raceParts=[];
+      if(hasGradedName)raceParts.push(state.gradedName);
+      if(state.limited)raceParts.push("参加者限定");
+      if(state.dendou)raceParts.push("殿堂万券");
+      const horses=state.horses.slice(0,3).map((h)=>({mark:h.mark||"◎",name:h.horseName||"",pop:Number(h.popNum)||1,odds:String(h.oddsText||"1.0").replace(/倍$/,""),badge:calcBadge(h.oddsText)}));
+      while(horses.length<2)horses.push({mark:"○",name:"未入力",pop:1,odds:"1.0"});
+      const payouts=state.payoutsList.slice(0,3).map((p)=>({type:p.kind.replace("３","3"),amount:String(p.val).replace(/円$/,"")}));
+      if(!payouts.length)payouts.push({type:"3連単",amount:"0"});
+      try{
+        await IchigekiCard.render(canvas,{header:headerId,frame:frameId,title:titleId,date:dateStr,race:raceParts.join(" "),horses,payouts});
+        notice.textContent="";
+        notice.classList.add("hidden");
+      }catch(err){
+        notice.textContent=`描画エラー: ${err.message}`;
+        notice.classList.remove("hidden");
       }
-      if (limited) {
-        formattedDate += ` <span class="red bold">参加者限定</span>`;
-      }
-      if (dendou) {
-        formattedDate += ` <span class="red bold">殿堂万券</span>`;
-      }
+    }
+    function generateOutput(){
+      const rawText=document.getElementById('rawInput').value;
+      const charKey=document.getElementById('character').value;
+      const customInfo=document.getElementById('customInfo').value;
+      const limited=document.getElementById('limited')?.checked||false;
+      const dendou=document.getElementById('dendou')?.checked||false;
+      const graded=document.getElementById('graded')?.checked||false;
+      const gradedName=document.getElementById('gradedName')?.value.trim()||"";
+      const textColor="white";
+      const frameType=document.getElementById('frameType')?.value||"normal";
+      const charDisplayName=charNameMap[charKey]||"Uトラ";
+      const charPath=charPathMap[charKey];
+      const {dateLine,raceTitleLine,horses,payoutsList}=parseRawInput(rawText);
 
-      // 馬情報のHTML生成（常に3頭分の高さを確保）
-      let horseHtmlArr = [];
-      horses.forEach(h => {
-        let popTag = h.popNum ? `<span class='hit-s__ninki' style='background-color:#3261AB;'>${h.popNum}人気</span>` : "";
+      let formattedDate=toHalfWidth(dateLine);
+      formattedDate=formattedDate.replace(/^\d+年/,"").replace(/月/,"/").replace(/日/,"").replace(/Ｒ/g,"R").replace(/\s+/g," ");
+      if(graded&&gradedName){
+        let datePart=formattedDate.replace(/\s+\S+$/,"").trim();
+        formattedDate=datePart+" "+gradedName+" ";
+      }
+      if(limited)formattedDate+=` <span class="red bold">参加者限定</span>`;
+      if(dendou)formattedDate+=` <span class="red bold">殿堂万券</span>`;
+
+      let horseHtmlArr=[];
+      horses.forEach((h)=>{
+        let popTag=h.popNum?`<span class='hit-s__ninki' style='background-color:#3261AB;'>${h.popNum}人気</span>`:"";
         horseHtmlArr.push(`${h.mark}${h.horseName}${popTag}`);
       });
-      // 3頭未満の場合は空行を追加して1頭分のスペースを確保
-      while (horseHtmlArr.length < 3) {
-        horseHtmlArr.push("&nbsp;");
-      }
-      let horseHtmlStr = horseHtmlArr.join("<br>");
+      while(horseHtmlArr.length<3)horseHtmlArr.push("&nbsp;");
+      let horseHtmlStr=horseHtmlArr.join("<br>");
 
-      function formatAmountHtml(numStr) {
-        let clean = numStr.replace(/円/g, "").trim();
-        if (clean.includes("万")) {
-          let parts = clean.split("万");
-          let man = parts[0];
-          let rest = parts[1] || "";
-          return `<span class="hit-s__num">${man}</span>万<span class="hit-s__num">${rest}</span>`;
-        } else {
-          return `<span class="hit-s__num">　</span>　<span class="hit-s__num">${clean}</span>`;
-        }
+      function formatAmountHtml(numStr){
+        let clean=numStr.replace(/円/g,"").trim();
+        if(clean.includes("万")){let parts=clean.split("万");return `<span class="hit-s__num">${parts[0]}</span>万<span class="hit-s__num">${parts[1]||""}</span>`;}
+        return `<span class="hit-s__num">\u3000</span>\u3000<span class="hit-s__num">${clean}</span>`;
       }
+      let payoutHtmlParts=[];
+      for(let i=0;i<payoutsList.length;i++){let item=payoutsList[i];payoutHtmlParts.push(`<span class="hit-s__kinds">${item.kind}</span>${formatAmountHtml(item.val)}円的中`);}
+      for(let i=payoutsList.length;i<3;i++)payoutHtmlParts.push('<span class="hit-s__kinds">\u3000</span><span class="hit-s__num">\u3000</span>\u3000<span class="hit-s__num">\u3000</span>');
+      let payoutHTML=payoutHtmlParts.join("");
 
-      let payoutHtmlParts = [];
-      for (let i = 0; i < payoutsList.length; i++) {
-        let item = payoutsList[i];
-        payoutHtmlParts.push(`<span class="hit-s__kinds">${item.kind}</span>${formatAmountHtml(item.val)}円的中`);
+      let staffHtml="";
+      if(charPath===""){
+        staffHtml=`<div class="ac-staffs_ico"><img src="<?php echo $cache_url; ?>/img/main/${charKey}.png?<?php echo CommonString::filemtime($_SERVER['DOCUMENT_ROOT']. "/img/main/${charKey}.png"); ?>" alt=""></div>${charDisplayName}`;
+      }else{
+        staffHtml=`<a href="/trackman/${charPath}/" class="ac-staffs__wrap trig-colorbox_iframe"><div class="ac-staffs_ico"><img src="<?php echo $cache_url; ?>/img/main/${charKey}.png?<?php echo CommonString::filemtime($_SERVER['DOCUMENT_ROOT']. "/img/main/${charKey}.png"); ?>" alt=""></div>${charDisplayName}</a>`;
       }
-      
-      for (let i = payoutsList.length; i < 3; i++) {
-        payoutHtmlParts.push('<span class="hit-s__kinds">　</span><span class="hit-s__num">　</span>　<span class="hit-s__num">　</span>');
-      }
-      
-      let payoutHTML = payoutHtmlParts.join("");
+      const result=`<!-- 的中一つ分ここから --><div class="swiper-slide hit"><div class="hit-s__header"><ul class="ac-staffs"><li>${staffHtml}</li></ul></div><!--hit-s__header --><ul class="hit-s__detailWrap"><li><span class="hit-s__race">${formattedDate}</span>${horseHtmlStr}</li>\n<li class="hit-s__amount">${payoutHTML}</li><li><span class="hit-s__miniTtl">情報</span><br>${customInfo}</li></ul></div><!-- 的中一つ分ここまで -->`;
+      document.getElementById('output').textContent=result;
 
-      // スタッフ部分のHTML生成（ico_bakuroの時はリンクなし）
-      let staffHtml = "";
-      if (charPath === "") {
-        staffHtml = `<div class="ac-staffs_ico"><img src="<?php echo $cache_url; ?>/img/main/${charKey}.png?<?php echo CommonString::filemtime($_SERVER['DOCUMENT_ROOT']. "/img/main/${charKey}.png"); ?>" alt=""></div>${charDisplayName}`;
-      } else {
-        staffHtml = `<a href="/trackman/${charPath}/" class="ac-staffs__wrap trig-colorbox_iframe"><div class="ac-staffs_ico"><img src="<?php echo $cache_url; ?>/img/main/${charKey}.png?<?php echo CommonString::filemtime($_SERVER['DOCUMENT_ROOT']. "/img/main/${charKey}.png"); ?>" alt=""></div>${charDisplayName}</a>`;
-      }
-
-      const result = `<!-- 的中一つ分ここから --><div class="swiper-slide hit"><div class="hit-s__header"><ul class="ac-staffs"><li>${staffHtml}</li></ul></div><!--hit-s__header --><ul class="hit-s__detailWrap"><li><span class="hit-s__race">${formattedDate}</span>${horseHtmlStr}</li>
-<li class="hit-s__amount">${payoutHTML}</li><li><span class="hit-s__miniTtl">情報</span><br>${customInfo}</li></ul></div><!-- 的中一つ分ここまで -->`;
-
-      document.getElementById('output').textContent = result;
+      lastFileBaseName=(toHalfWidth(dateLine||"hitcard").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g,"_"))||"hitcard";
+      drawHitCanvas({charKey,charDisplayName,customInfo,limited,dendou,graded,gradedName,textColor,frameType,dateLine,raceTitleLine,horses,payoutsList});
     }
-
-    function copyText(id) {
-      const text = document.getElementById(id).textContent;
-      navigator.clipboard.writeText(text).then(() => alert('コピーしました！'));
+    function copyText(id){navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>alert('コピーしました！'));}
+    async function downloadCanvasPng(){
+      try{const blob=await IchigekiCard.toBlob(document.getElementById("hitCanvas")),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`${lastFileBaseName}_1000x1240.png`;a.click();URL.revokeObjectURL(url);}
+      catch(e){alert("PNG保存に失敗しました。ローカルHTTPサーバー経由で開いているか確認してください。");}
     }
-
-    function logout() {
-      if (confirm("ログアウトしますか？")) {
-        window.location.href = "login.html";
-      }
-    }
-
-    document.getElementById('graded')?.addEventListener('change', function() {
-      const wrap = document.getElementById('gradedNameWrap');
-      if (this.checked) {
-        wrap.classList.remove('hidden');
-      } else {
-        wrap.classList.add('hidden');
-      }
-    });
+    document.getElementById('graded')?.addEventListener('change',function(){document.getElementById('gradedNameWrap').classList.toggle('hidden',!this.checked);});
+    generateOutput();
   </script>
 </body>
 </html>
